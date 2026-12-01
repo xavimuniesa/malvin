@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#f5f9fe">
   <title>Mediterrània</title>
-  <meta name="description" content="Mediterrània: cronògrafs LONGINES i Giulietta, calendari, la mar, banderes, nusos, ràdio i notícies.">
+  <meta name="description" content="Mediterrània: cronògrafs MALVINES i Giulietta, calendari, la mar, banderes, nusos, ràdio i notícies.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
@@ -1155,7 +1155,7 @@
     /* Amb el calendari a la vista, les fitxes amagades no han de captar cap toc */
     .calendar-section:not(.show-data) .data-page, .calendar-section:not(.show-data) .data-page * { pointer-events: none !important; }
     .calendar-section.show-data .cal-page, .calendar-section.show-data .cal-page * { pointer-events: none !important; }
-    /* Fase lunar del LONGINES: or de dia; gamma de blaus de nit i en Zz */
+    /* Fase lunar del MALVINES: or de dia; gamma de blaus de nit i en Zz */
     :root, html[data-theme="day"] { --sky-a: #2d5bc9; --sky-b: #112d78; --moon-a: #fff2b0; --moon-b: #f1c232; --moon-c: #b8860b; --moon-star: #f1c232; --loupe: #c8102e; }
     html[data-theme="night"] { --sky-a: #1b3d86; --sky-b: #07142f; --moon-a: #f2f8ff; --moon-b: #a9cdf7; --moon-c: #4f7fc4; --moon-star: #bcd8ff; --loupe: #e5485e; }
     html[data-theme="zz"] { --sky-a: #06283a; --sky-b: #010810; --moon-a: #e6fbff; --moon-b: #6fdcff; --moon-c: #1a7fa8; --moon-star: #5fd4ff; --loupe: #2fa8d8; }
@@ -1491,15 +1491,15 @@
           <div class="watch-shadow"></div>
           <div class="watch-container" id="watchFlip">
 
-            <!-- ================= CARA DAVANTERA: LONGINES ================= -->
+            <!-- ================= CARA DAVANTERA: MALVINES ================= -->
             <div class="body-ellipse" id="body-ellipse"></div>
             <div class="body-band" id="body-band"></div>
             <div class="face face-front" id="face-m">
               <div class="zz-halo" aria-hidden="true"></div>
               <button type="button" class="crown" aria-label="Corona: mostra o amaga el cronòmetre" title="Corona: cronòmetre"></button>
-              <button type="button" class="pusher p-top" data-watch="m" data-act="start" aria-label="LONGINES: engega o atura el cronògraf"></button>
-              <button type="button" class="pusher p-bot" data-watch="m" data-act="reset" aria-label="LONGINES: posa a zero el cronògraf"></button>
-              <svg class="dial-svg" viewBox="0 0 200 200" role="img" aria-label="Cronògraf LONGINES amb triple calendari i fase lunar">
+              <button type="button" class="pusher p-top" data-watch="m" data-act="start" aria-label="MALVINES: engega o atura el cronògraf"></button>
+              <button type="button" class="pusher p-bot" data-watch="m" data-act="reset" aria-label="MALVINES: posa a zero el cronògraf"></button>
+              <svg class="dial-svg" viewBox="0 0 200 200" role="img" aria-label="Cronògraf MALVINES amb triple calendari i fase lunar">
                 <defs>
                   <clipPath id="m-moon-clip"><path d="M88.4 140 A11.6 11.6 0 0 1 111.6 140 Z"/></clipPath>
                 </defs>
@@ -2655,7 +2655,7 @@
     }
 
     // =================================================================
-    //  ESFERA LONGINES — cronògraf de triple calendari amb fase lunar.
+    //  ESFERA MALVINES — cronògraf de triple calendari amb fase lunar.
     //  Arquitectura del calibre tipus Valjoux 7751 (28.800 alt/h):
     //   · Centre: hores, minuts, segons del crono i agulla de la data
     //     (punta en mitja lluna) sobre l'escala perimetral 1–31.
@@ -2672,7 +2672,7 @@
     }
     const M = { c12: [100, 60], c9: [61, 100], c6: [100, 140] };
 
-    (function buildLONGINES() {
+    (function buildMalvines() {
       const sc = $('m-scales');
       // Escala de la data 1–31 (el 31 a dalt)
       el('circle', { cx: 100, cy: 100, r: 80.6, fill: 'none', class: 'tk-blue', 'stroke-width': 0.35 }, sc);
@@ -2745,7 +2745,7 @@
       const tx = $('m-text');
       // Àncora sobre el nom (pavonada de dia, lluminescent de nit)
       anchorUse(tx, 124.6, 70.4, 13.8, 19.3);
-      el('text', { x: 131.5, y: 100.4, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 6.8, 'letter-spacing': 0.55, class: 'ink brand' }, tx, 'LONGINES');
+      el('text', { x: 131.5, y: 100.4, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 6.8, 'letter-spacing': 0.55, class: 'ink brand' }, tx, 'MALVINES');
       // Petit emblema propi: rombe entre dues línies
       el('path', { d: 'M131.5 105.2 l1.1 1.1 l-1.1 1.1 l-1.1 -1.1 Z', class: 'ink brand' }, tx);
       el('line', { x1: 124.5, y1: 106.3, x2: 129.6, y2: 106.3, class: 'tk brand-line', 'stroke-width': 0.3 }, tx);
@@ -2991,9 +2991,7 @@
       return withHomage(year, set);
     }
     async function fetchJsonArray(url) {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const data = await getJson(url);
       if (!Array.isArray(data)) throw new Error('Resposta inesperada');
       return data;
     }
@@ -3409,9 +3407,10 @@
         updateChronoBar(now);
         checkDateChange(nowD);
       }
-      if (currentTheme === 'zz' && !dpMoving && !chronoAnimating()) {
-        // Zz: un salt per segon (com un quars); amb el cronòmetre en marxa, 8 salts per segon
-        const per = CH.running && !CH.frozen ? 1000 / BEATS : 1000;
+      if (!dpMoving && !chronoAnimating()) {
+        // Les agulles salten 8 cops per segon: n'hi ha prou amb despertar-se en cada salt, no 60 cops per segon.
+        // En Zz, un salt per segon (com un quars), tret que el cronòmetre estigui en marxa.
+        const per = currentTheme === 'zz' && !(CH.running && !CH.frozen) ? 1000 : 1000 / BEATS;
         frameTimer = setTimeout(() => { frameTimer = 0; queueFrame(); }, per - (now % per) + 4);
       } else queueFrame();
     }
@@ -3464,7 +3463,7 @@
         t.setAttribute('opacity', n <= last ? '1' : '0.35');
       }
 
-      // Lupa del LONGINES
+      // Lupa del MALVINES
       const ln = $('m-loupe-num');
       ln.textContent = d.getDate();
       ln.classList.toggle('festiu', hol); ln.classList.toggle('diumenge', sun); ln.classList.toggle('dissabte', sat);
@@ -3566,7 +3565,7 @@
     function renderFlip(th) {
       const c = Math.cos(th), sn = Math.sin(th);
       const sx = Math.max(Math.abs(c), 0.001);
-      const front = c >= 0;                          // cara LONGINES cap a nosaltres
+      const front = c >= 0;                          // cara MALVINES cap a nosaltres
       const show = front ? faceM : faceG, hide = front ? faceG : faceM;
       const dx = halfT * sn;                         // desplaçament del centre de la cara visible
       show.classList.remove('hidden-face');
@@ -4090,7 +4089,13 @@
       if (code <= 86) return ICONS.snow;
       return ICONS.storm;
     }
-    async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+    // cap petició no es pot quedar penjada indefinidament amb mala cobertura
+    async function getJson(url, ms = 15000) {
+      const ac = typeof AbortController === 'function' ? new AbortController() : null;
+      const t = ac ? setTimeout(() => ac.abort(), ms) : 0;
+      try { const r = await fetch(url, ac ? { signal: ac.signal } : undefined); if (!r.ok) throw new Error(r.status); return await r.json(); }
+      finally { clearTimeout(t); }
+    }
     const startDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
     const daysUntil = d => Math.round((startDay(d) - startDay(new Date())) / 864e5);
 
@@ -4835,6 +4840,7 @@
         if (!hlsLib) hlsLib = new Promise((res, rej) => {
           const s = document.createElement('script');
           s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+          s.integrity = 'sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni'; s.crossOrigin = 'anonymous';
           s.onload = () => window.Hls ? res(window.Hls) : rej(new Error('hls'));
           s.onerror = () => { hlsLib = null; rej(new Error('hls')); };
           document.head.appendChild(s);
@@ -5335,7 +5341,7 @@
         ll.replaceChildren();
         notDarrer.titulars.forEach((n, i) => {
           const a = document.createElement('a');
-          a.className = 'n-item'; a.draggable = false; a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
+          a.className = 'n-item'; a.draggable = false; a.href = /^https?:\/\//i.test(n.url || '') ? n.url : '#'; a.target = '_blank'; a.rel = 'noopener';
           a.innerHTML = `<span class="n-num"></span><span class="n-txt"></span><span class="n-ext">${ICON_EXT}</span>`;
           a.querySelector('.n-num').textContent = i + 1;
           a.querySelector('.n-txt').textContent = n.titol;
